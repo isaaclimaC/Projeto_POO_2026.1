@@ -1,0 +1,57 @@
+========================================================================
+             SISTEMA DE RH E FOLHA DE PAGAMENTO - INSTRUÇÕES
+========================================================================
+
+Este é um projeto acadêmico de Programação Orientada a Objetos (POO) em Java Puro.
+O sistema segue a arquitetura em camadas (Controller -> Service -> Repository) 
+inspirada no ecossistema Spring Boot, mas implementada sem o uso de frameworks externos.
+
+------------------------------------------------------------------------
+1. CREDENCIAIS DE ACESSO (MOCK DATA)
+------------------------------------------------------------------------
+Ao iniciar o sistema, uma carga inicial de dados é efetuada automaticamente.
+Você pode fazer login com as seguintes contas padrão para testar os níveis
+de acesso:
+
+* ADMINISTRADOR (Nível: ADMIN - Acesso total)
+  - Login: admin
+  - Senha: admin123
+
+* RECURSOS HUMANOS (Nível: RH - Acesso total)
+  - Login: rh
+  - Senha: rh123
+
+* COLABORADOR 1: Isaac Lima (Nível: FUNCIONARIO - Registro de ponto e contracheque)
+  - Login: isaac
+  - Senha: 123
+
+* COLABORADOR 2: Fernanda (Nível: FUNCIONARIO - Registro de ponto e contracheque)
+  - Login: fernanda
+  - Senha: 123
+
+------------------------------------------------------------------------
+2. ESTRUTURA DO PROJETO
+------------------------------------------------------------------------
+O código está estruturado nos seguintes pacotes dentro de 'src':
+
+* enums      : Definição dos níveis de acesso (NivelAcesso.java).
+* interfaces : Contratos e abstrações como a interface Folha.java (Aula 09).
+* model      : Entidades e regras de herança (Usuario -> Funcionario) e
+               associações de classes (Presenca, Cargo, FolhadePagamento).
+* repository : Classes que encapsulam a persistência em memória (ArrayList).
+* service    : Camada com a lógica de negócio (cálculos de horas extras, 
+               descontos por faltas, deduções de INSS de 15% e IR por faixa).
+* controller : Pontes de acesso que ligam a interface aos serviços.
+
+------------------------------------------------------------------------
+3. COMO EXECUTAR O PROJETO
+------------------------------------------------------------------------
+A classe principal é a 'Main' (Main.java).
+No terminal (ou na IDE de sua preferência, como IntelliJ):
+
+1. Compilar os arquivos:
+   javac -d out src/Main.java src/**/*.java
+
+2. Executar o sistema:
+   java -cp out Main
+========================================================================
